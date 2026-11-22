@@ -1,0 +1,29 @@
+ALI ELECTRONICS PCB REPAIR — Android build project
+
+اس پروجیکٹ میں صرف نئی Secure App شامل ہے؛ پرانی workshop-app شامل نہیں۔
+
+اہم:
+- یہ Android source project ہے، APK نہیں۔
+- اس میں GitHub Actions workflow شامل ہے تاکہ GitHub کے cloud runner پر debug APK build ہو سکے۔
+- APK بننے کے لیے project کو GitHub repository میں upload کرنا، Actions چلانا، اور artifact download کرنا ضروری ہے۔
+- یہاں دستیاب runtime میں Android SDK/Gradle موجود نہیں؛ اس لیے APK compile/install test نہیں کیا گیا۔
+
+Build:
+1. اس ZIP کو extract کریں۔
+2. project کے اندر موجود تمام files/folders (خاص طور پر .github فولڈر) GitHub repository کی main branch میں upload کریں۔
+3. GitHub repository میں Actions tab کھولیں۔
+4. "Build Android APK" workflow چلائیں (یا main پر push کریں)۔
+5. کامیاب run کے بعد Artifacts میں ali-electronics-debug-apk ڈاؤن لوڈ کریں۔
+6. artifact ZIP extract کریں؛ app-debug.apk انسٹال کریں۔
+
+Android project details:
+- Package: com.alielectronics.pcb
+- minSdk: 23
+- targetSdk: 35
+- WebView local assets سے secure app کھولتا ہے۔
+- Supabase OTP/owner approval/payment upload اور RLS کے حقیقی live tests الگ سے ضروری ہیں۔
+- یہ debug APK ہوگی؛ Play Store کے لیے بعد میں signed release/AAB بنانا ہوگا۔
+
+Security:
+- config.js میں صرف Supabase publishable key ہونی چاہیے۔
+- service_role، Resend API key، database password یا SMTP password کبھی client app میں شامل نہ کریں۔
