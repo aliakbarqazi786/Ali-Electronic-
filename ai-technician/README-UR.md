@@ -7,3 +7,6 @@
 - اس Android wrapper میں ابھی hosted web app URL placeholder ہے؛ اسے deploy کیے بغیر APK صرف خالی/غیر دستیاب صفحہ کھولے گی۔
 - Supabase publishable key اور OpenAI secret کبھی Android app میں نہ رکھیں۔ OpenAI key صرف Edge Function secret میں رہے۔
 - APK build: GitHub Actions → Build AI Technician APK
+
+
+Build verification run after app asset integration.
