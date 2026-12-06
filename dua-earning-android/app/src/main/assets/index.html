@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعا ارننگ ایپ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5EF;--card:#fff;--ink:#17302F;--mut:#4A5D5C;--ln:#DAD6CA;--acc:#0F766E;--on:#fff;--soft:#E6F2F0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201F;--card:#182B2A;--ink:#EAF2F1;--mut:#A9BDBB;--ln:#2C4443;--acc:#2DD4BF;--on:#042F2B;--soft:#1F3A38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10201F;--card:#182B2A;--ink:#EAF2F1;--mut:#A9BDBB;--ln:#2C4443;--acc:#2DD4BF;--on:#042F2B;--soft:#1F3A38;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',system-ui,sans-serif;line-height:1.8;font-size:17px}
+html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.app{max-width:480px;margin:0 auto;padding-bottom:96px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--ln)}
+.brand{font-weight:700;font-size:20px;color:var(--acc)}
+.scr{padding:16px}
+h1{font-size:26px;line-height:1.4;margin:0 0 8px}h2{font-size:20px;margin:20px 0 8px}h3{margin:0;font-size:17px}
+.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+button,input{font:inherit;color:inherit}
+.btn,.btn2,.chip{cursor:pointer;border-radius:10px;padding:8px 18px;font-weight:600;min-height:44px;box-sizing:border-box}
+.btn{background:var(--acc);color:var(--on);border:0}.btn2{background:var(--card);color:var(--acc);border:2px solid var(--acc)}
+.chip{background:var(--card);border:1px solid var(--ln);border-radius:999px;min-height:44px;padding:6px 16px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fld{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+input{padding:10px 12px;border:1px solid #6B7B7A;border-radius:10px;background:var(--card);min-height:44px;box-sizing:border-box}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:480px;margin:0 auto;display:flex}
+nav button{flex:1;background:none;border:0;padding:8px 2px;min-height:48px;cursor:pointer;color:var(--mut);font-weight:600}
+nav button[aria-current=true]{color:var(--acc);border-top:3px solid var(--acc)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:11;max-width:90%;display:none}
+.code{font:700 26px/1.4 ui-monospace,monospace;letter-spacing:2px;text-align:center;background:var(--soft);border-radius:10px;padding:10px;direction:ltr}
+#wh{transition:transform 4s cubic-bezier(.17,.67,.2,1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.gc{font-size:28px;min-height:64px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
+#gb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand" data-i="brand"></div><button class="chip" id="lg" aria-label="Language">English</button></header>
+
+<section class="scr" id="s-home">
+<h1 data-i="h_t"></h1><p class="mut" data-i="h_s"></p>
+<div class="row"><button class="btn" data-go="tasks" data-i="h_b1"></button><button class="btn2" data-go="join" data-i="h_b2"></button></div>
+<h2 data-i="how"></h2>
+<div class="card"><h3>1 · <span data-i="s1"></span></h3></div><div class="card"><h3>2 · <span data-i="s2"></span></h3></div><div class="card"><h3>3 · <span data-i="s3"></span></h3></div>
+<h2 data-i="pr"></h2>
+<div class="card"><h3 data-i="p1"></h3><div class="mut" data-i="p1d"></div></div>
+<div class="card"><h3 data-i="p2"></h3><div class="mut" data-i="p2d"></div></div>
+<div class="card"><h3 data-i="p3"></h3><div class="mut" data-i="p3d"></div></div>
+</section>
+
+<section class="scr" id="s-tasks" hidden>
+<h1 data-i="t_h"></h1><div class="row" id="chips"></div><div id="tl"></div>
+</section>
+
+<section class="scr" id="s-spin" hidden>
+<h1 data-i="sp_h"></h1><p class="mut" data-i="sp_d"></p>
+<div class="card" style="text-align:center"><div id="wheel"></div><p id="sps" class="mut" role="status" style="font-weight:600"></p><button class="btn" id="spinb" data-i="sp_b"></button><p id="res" role="status" style="font-weight:700;color:var(--acc)"></p></div>
+<p class="mut" data-i="sp_rule"></p>
+</section>
+
+<section class="scr" id="s-wallet" hidden>
+<h1 data-i="w_h"></h1>
+<div class="card"><div class="mut" data-i="w_bal"></div><div style="font-size:30px;font-weight:700;color:var(--acc)" data-i="w_amt"></div></div>
+<h2 data-i="rf_h"></h2>
+<div class="card"><div class="mut" data-i="rf_c"></div><div class="code" id="code">DUA-4K7M2Q</div><p class="mut" data-i="rf_d"></p>
+<div class="row"><button class="btn" id="cp" data-i="rf_copy"></button><a class="btn2" id="wa" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center" data-i="rf_wa"></a></div></div>
+<h2 data-i="wd_h"></h2>
+<div class="row" id="wm"></div>
+<div class="card" id="wf"></div>
+</section>
+
+<section class="scr" id="s-offers" hidden>
+<h1 data-i="o_h"></h1><p class="mut" data-i="o_d"></p>
+<div class="card" style="border:2px dashed var(--acc);text-align:center"><div class="mut" data-i="o_w"></div></div>
+<div class="card"><h3 data-i="o_s"></h3><div class="mut" data-i="tp"></div><div class="row"><button class="btn" data-demo data-i="o_go"></button></div></div>
+<div class="card"><h3 data-i="o_s"></h3><div class="mut" data-i="tp"></div><div class="row"><button class="btn" data-demo data-i="o_go"></button></div></div>
+<div class="card"><h3 data-i="o_s"></h3><div class="mut" data-i="tp"></div><div class="row"><button class="btn" data-demo data-i="o_go"></button></div></div>
+<p class="mut" data-i="o_n"></p>
+</section>
+
+<section class="scr" id="s-game" hidden>
+<h1 data-i="g_h"></h1><p class="mut" data-i="g_d"></p>
+<div class="row" style="justify-content:space-between;align-items:center"><span id="gm" class="mut"></span><button class="btn" id="gn" data-i="g_start"></button></div>
+<div id="gb"></div><p class="mut" data-i="g_n"></p>
+</section>
+
+<section class="scr" id="s-join" hidden>
+<div class="row"><button class="chip" id="tin" data-i="j_in"></button><button class="chip" id="tup" data-i="j_up"></button></div>
+<div class="card" id="jf"></div>
+<p class="mut" data-i="j_free"></p>
+</section>
+</div>
+<div id="toast"></div>
+<nav><div id="nv"></div></nav>
+
+<script>
+const L={ur:{brand:"دعا ارننگ ایپ",n_home:"ہوم",n_tasks:"ٹاسک",n_spin:"اسپن",n_wallet:"والیٹ",n_join:"رجسٹر",n_offers:"آفرز",n_game:"گیم",g_h:"گیم کھیلیں اور کمائیں",g_d:"ایک جیسے کارڈ ملائیں۔ گیم مکمل ہونے پر اسپن کھل جاتا ہے اور انعام ملتا ہے۔",g_start:"نیا گیم",g_moves:"چالیں",g_win:"شاباش! گیم مکمل ہوا۔ انعام: [رقم] روپے (ڈیمو)۔ اسپن کھل گیا۔",g_n:"انعام روزانہ کی حد کے اندر، اسپانسر یا اشتہارات کی آمدنی سے دیا جاتا ہے۔",o_h:"آفرز اور سروے",o_d:"پارٹنر کمپنیوں کے سروے اور آفرز مکمل کریں۔ ادائیگی کمپنی کی تصدیق کے بعد ملتی ہے۔",o_w:"[پارٹنر آفر وال یہاں لگے گا]",o_s:"[سروے]",o_go:"شروع کریں",o_n:"دستیابی ملک اور پروفائل پر منحصر ہے۔ کمائی کی ضمانت نہیں۔",
+h_t:"گھر بیٹھے حقیقی کام کریں، اپنی محنت کی کمائی پائیں",h_s:"طلبہ کے لیے آن لائن ٹاسک۔ رجسٹریشن مفت ہے۔ کام منظور ہونے پر جیز کیش یا ایزی پیسہ میں ادائیگی۔",h_b1:"ٹاسک دیکھیں",h_b2:"رجسٹر کریں",
+how:"یہ کیسے کام کرتا ہے",s1:"ٹاسک چنیں",s2:"کام جمع کرائیں",s3:"ادائیگی وصول کریں",pr:"ہمارا وعدہ",
+p1:"کوئی فیس نہیں",p1d:"کام شروع کرنے کے لیے کوئی رقم نہیں لی جاتی۔",p2:"صرف حقیقی کام",p2d:"کمائی منظور شدہ کام سے ہے، سرمایہ لگانے سے نہیں۔",p3:"شفاف حساب",p3d:"ہر ٹاسک کی رقم اور کمیشن پہلے سے سامنے ہوتا ہے۔",
+t_h:"دستیاب ٹاسک",c_all:"سب",c_typing:"ٹائپنگ",c_puzzle:"پزل",c_video:"ویڈیو",c_watch:"دیکھیں",
+k1:"اردو متن کی ٹائپنگ",k2:"ابتدائی ٹائپنگ ٹیسٹ (ABC، اپنا نام)",k3:"ٹائپنگ پزل",k4:"اپنی ویڈیو اپلوڈ کریں",k5:"ویڈیو دیکھیں اور سوال کا جواب دیں",take:"ٹاسک لیں",tp:"[مدت] منٹ · [رقم] روپے",demo:"یہ ڈیمو ہے",
+sp_h:"روزانہ اسپن",sp_d:"ٹاسک مکمل کریں، اسپن گھمائیں، پھر اگلے اسپن کے لیے 24 گھنٹے انتظار کریں۔",sp_b:"اسپن گھمائیں",w_b:"بونس",w_p:"ترجیحی ٹاسک",w_r:"دوبارہ کوشش",
+r_b:"مبارک ہو! اگلے منظور شدہ ٹاسک پر 5٪ بونس۔",r_p:"مبارک ہو! آپ کو ایک ترجیحی ٹاسک ملا۔",r_r:"اس بار کچھ نہیں، کل دوبارہ کوشش کریں۔",r_d:"آج کا اسپن ہو چکا ہے۔ کل دوبارہ آئیں۔",sp_rule:"بونس صرف منظور شدہ کام کے ساتھ ملتا ہے، روزانہ کی حد کے اندر۔",sp_lock:"اسپن کھولنے کے لیے پہلے ایک ٹاسک مکمل کریں۔",sp_ready:"آپ کا اسپن تیار ہے!",sp_wait:"اگلا اسپن اتنے وقت بعد:",done:"ٹاسک مکمل ہو گیا (ڈیمو)۔ اسپن کھل گیا۔",
+w_h:"والیٹ",w_bal:"دستیاب بیلنس",w_amt:"0 روپے",rf_h:"دوستوں کو بلائیں",rf_c:"آپ کا ریفرل کوڈ",rf_copy:"کوڈ کاپی کریں",rf_wa:"واٹس ایپ پر بھیجیں",
+rf_d:"اپنا کوڈ دوست کو دیں۔ جب اس کا پہلا ٹاسک منظور ہو جائے تو آپ دونوں کو بونس ملے گا۔",rf_msg:"دعا ارننگ ایپ پر گھر بیٹھے ٹاسک کر کے کمائیں۔ رجسٹر کرتے وقت میرا کوڈ لگائیں: ",cpok:"کوڈ کاپی ہو گیا",cpno:"کوڈ خود کاپی کریں",
+wd_h:"رقم نکلوائیں",jazz:"جیز کیش",easy:"ایزی پیسہ",bank:"بینک",f_jn:"جیز کیش نمبر",f_en:"ایزی پیسہ نمبر",f_acc:"اکاؤنٹ ہولڈر کا نام",f_amt:"رقم (روپے)",f_bank:"بینک کا نام",f_iban:"اکاؤنٹ نمبر / IBAN",wd_b:"نکلوانے کی درخواست",wd_ok:"درخواست درج ہو گئی (ڈیمو)",
+j_in:"سائن ان",j_up:"سائن اپ",j_free:"رجسٹریشن مفت ہے۔",f_mob:"موبائل نمبر",f_pw:"پاس ورڈ",f_otp:"تصدیقی کوڈ (6 ہندسے)",f_name:"نام",f_ref:"ریفرل کوڈ (اختیاری)",st:"مرحلہ",b_send:"کوڈ بھیجیں",b_verify:"تصدیق کریں",b_create:"اکاؤنٹ بنائیں",
+ok:"اکاؤنٹ بن گیا! (ڈیمو)",wel:"خوش آمدید (ڈیمو)",bad:"براہ کرم خانے بھریں۔",ref_ok:"ریفرل کوڈ لگ گیا۔",ref_bad:"ریفرل کوڈ درست نہیں۔"},
+en:{brand:"Dua Earning App",n_home:"Home",n_tasks:"Tasks",n_spin:"Spin",n_wallet:"Wallet",n_join:"Join",n_offers:"Offers",n_game:"Game",g_h:"Play and earn",g_d:"Match the pairs. Finishing the game unlocks your spin and earns a reward.",g_start:"New game",g_moves:"Moves",g_win:"Well done! Game complete. Reward: Rs. [amount] (demo). Spin unlocked.",g_n:"Rewards are paid within a daily cap, from sponsor or ad revenue.",o_h:"Offers & surveys",o_d:"Complete partner surveys and offers. You are paid after the partner confirms completion.",o_w:"[Partner offerwall appears here]",o_s:"[Survey]",o_go:"Start",o_n:"Availability depends on country and profile. Earnings are not guaranteed.",
+h_t:"Do real work from home and get paid for your effort",h_s:"Online tasks for students. Registration is free. Get paid through JazzCash or Easypaisa once your work is approved.",h_b1:"Browse tasks",h_b2:"Register",
+how:"How it works",s1:"Pick a task",s2:"Submit your work",s3:"Get paid",pr:"Our promise",
+p1:"No fees",p1d:"We never charge you to start working.",p2:"Real work only",p2d:"You earn from approved work, not from investing.",p3:"Clear accounts",p3d:"Every task’s pay and our commission are shown upfront.",
+t_h:"Available tasks",c_all:"All",c_typing:"Typing",c_puzzle:"Puzzle",c_video:"Video",c_watch:"Watch",
+k1:"Urdu text typing",k2:"Starter typing test (ABC, your name)",k3:"Typing puzzle",k4:"Upload your video",k5:"Watch a video and answer",take:"Take task",tp:"[time] min · Rs. [amount]",demo:"This is a demo",
+sp_h:"Daily spin",sp_d:"Complete a task, spin, then wait 24 hours for your next spin.",sp_b:"Spin",w_b:"Bonus",w_p:"Priority task",w_r:"Try again",
+r_b:"Congrats! 5% bonus on your next approved task.",r_p:"Congrats! You unlocked a priority task.",r_r:"Nothing this time. Try again tomorrow.",r_d:"You’ve already spun today. Come back tomorrow.",sp_rule:"The bonus is paid only with approved work, within a daily cap.",sp_lock:"Complete a task first to unlock your spin.",sp_ready:"Your spin is ready!",sp_wait:"Next spin in:",done:"Task completed (demo). Spin unlocked.",
+w_h:"Wallet",w_bal:"Available balance",w_amt:"Rs. 0",rf_h:"Invite friends",rf_c:"Your referral code",rf_copy:"Copy code",rf_wa:"Share on WhatsApp",
+rf_d:"Give your code to a friend. When their first task is approved, you both get a bonus.",rf_msg:"Earn from home with Dua Earning App. Use my code when you sign up: ",cpok:"Code copied",cpno:"Please copy the code manually",
+wd_h:"Withdraw",jazz:"JazzCash",easy:"Easypaisa",bank:"Bank",f_jn:"JazzCash number",f_en:"Easypaisa number",f_acc:"Account holder name",f_amt:"Amount (Rs.)",f_bank:"Bank name",f_iban:"Account no. / IBAN",wd_b:"Request withdrawal",wd_ok:"Request recorded (demo)",
+j_in:"Sign in",j_up:"Sign up",j_free:"Registration is free.",f_mob:"Mobile number",f_pw:"Password",f_otp:"Verification code (6 digits)",f_name:"Name",f_ref:"Referral code (optional)",st:"Step",b_send:"Send code",b_verify:"Verify",b_create:"Create account",
+ok:"Account created! (demo)",wel:"Welcome back (demo)",bad:"Please fill in the fields.",ref_ok:"Referral code applied.",ref_bad:"Invalid referral code."}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang='ur',scr='home',cat='all',jtab='in',jstep=1,wm='jazz',cur=0,lastSpin=0,taskDone=false;
+try{lang=localStorage.getItem('dua-lang')||'ur'}catch(e){}
+try{lastSpin=+localStorage.getItem('dua-spin2')||0;taskDone=localStorage.getItem('dua-task')==='1'}catch(e){}
+const t=k=>L[lang][k]||k;
+const TASKS=[['k1','typing'],['k2','typing'],['k3','puzzle'],['k4','video'],['k5','watch']];
+const CODE='DUA-4K7M2Q';
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function tick(){const left=lastSpin+864e5-Date.now(),b=$('#spinb'),s=$('#sps');if(!b||!s)return;
+ if(left>0){const p=n=>String(n).padStart(2,'0');s.innerHTML=t('sp_wait')+' <bdi dir="ltr">'+p(Math.floor(left/36e5))+':'+p(Math.floor(left%36e5/6e4))+':'+p(Math.floor(left%6e4/1e3))+'</bdi>';b.disabled=true}
+ else if(!taskDone){s.textContent=t('sp_lock');b.disabled=true}
+ else{s.textContent=t('sp_ready');b.disabled=false}}
+setInterval(tick,1000);
+let gd=null;
+function gnew(){const s=['★','●','■','▲','◆','♥'],a=[...s,...s].sort(()=>Math.random()-.5);gd={a,o:[],m:[],n:0,lock:false};gdraw()}
+function gdraw(){if(!gd||!$('#gb'))return;$('#gb').innerHTML=gd.a.map((c,i)=>{const on=gd.o.includes(i)||gd.m.includes(i);return `<button class="gc" data-g="${i}" aria-label="${on?c:'?'}">${on?c:'?'}</button>`}).join('');$('#gm').textContent=t('g_moves')+': '+gd.n}
+function gpick(i){if(!gd||gd.lock||gd.o.includes(i)||gd.m.includes(i))return;gd.o.push(i);
+ if(gd.o.length===2){gd.n++;const[x,y]=gd.o;
+  if(gd.a[x]===gd.a[y]){gd.m.push(x,y);gd.o=[];if(gd.m.length===12){taskDone=true;save('dua-task','1');tick();gdraw();return toast(t('g_win'))}}
+  else{gd.lock=true;gdraw();setTimeout(()=>{gd.o=[];gd.lock=false;gdraw()},800);return}}
+ gdraw()}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)}
+function fld(id,k,type='text',ltr=false){return `<div class="fld"><label for="${id}">${t(k)}</label><input id="${id}" type="${type}"${ltr?' dir="ltr"':''}></div>`}
+function go(s){scr=s;$$('.scr').forEach(e=>e.hidden=e.id!=='s-'+s);$$('#nv button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===s));scrollTo(0,0)}
+function wheel(){const labs=['w_b','w_p','w_r','w_b','w_p','w_r'];let p='';
+ labs.forEach((k,i)=>{const a0=(-90+i*60)*Math.PI/180,a1=a0+Math.PI/3,am=(a0+a1)/2,f=i%2?'#E6F2F0':'#0F766E',c=i%2?'#17302F':'#fff';
+  p+=`<path d="M160 160L${160+150*Math.cos(a0)} ${160+150*Math.sin(a0)}A150 150 0 0 1 ${160+150*Math.cos(a1)} ${160+150*Math.sin(a1)}Z" fill="${f}" stroke="#fff" stroke-width="3"/><text x="${160+95*Math.cos(am)}" y="${160+95*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="600" fill="${c}">${t(k)}</text>`});
+ $('#wheel').innerHTML=`<svg viewBox="0 0 320 340" width="300" role="img" aria-label="${t('sp_h')}"><polygon points="150,0 170,0 160,22" fill="#17302F"/><g id="wh" style="transform-origin:160px 182px;transform:rotate(${cur}deg)"><g transform="translate(0,22)">${p}<circle cx="160" cy="160" r="18" fill="#fff" stroke="#17302F" stroke-width="3"/></g></g></svg>`}
+function tasks(){$('#chips').innerHTML=['all','typing','puzzle','video','watch'].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${t('c_'+c)}</button>`).join('');
+ $('#tl').innerHTML=TASKS.filter(x=>cat==='all'||x[1]===cat).map(x=>`<div class="card"><h3>${t(x[0])}</h3><div class="mut">${t('tp')}</div><div class="row"><button class="btn" data-demo>${t('take')}</button></div></div>`).join('')}
+function join(){$('#tin').setAttribute('aria-pressed',jtab==='in');$('#tup').setAttribute('aria-pressed',jtab==='up');let h='';
+ if(jtab==='in')h=fld('a1','f_mob','text',1)+fld('a2','f_pw','password')+`<button class="btn" id="go">${t('j_in')}</button>`;
+ else if(jstep===1)h=`<div class="mut">${t('st')} 1/3</div>`+fld('a1','f_mob','text',1)+`<button class="btn" id="go">${t('b_send')}</button>`;
+ else if(jstep===2)h=`<div class="mut">${t('st')} 2/3</div>`+fld('a1','f_otp','text',1)+`<button class="btn" id="go">${t('b_verify')}</button>`;
+ else h=`<div class="mut">${t('st')} 3/3</div>`+fld('a1','f_name')+fld('a2','f_pw','password')+fld('a3','f_ref','text',1)+`<button class="btn" id="go">${t('b_create')}</button>`;
+ $('#jf').innerHTML=h}
+function wallet(){$('#wm').innerHTML=['jazz','easy','bank'].map(m=>`<button class="chip" data-w="${m}" aria-pressed="${m===wm}">${t(m)}</button>`).join('');
+ $('#wf').innerHTML=(wm==='bank'?fld('b1','f_bank')+fld('b2','f_iban','text',1):fld('b1',wm==='jazz'?'f_jn':'f_en','text',1))+fld('b3','f_acc')+fld('b4','f_amt','text',1)+`<button class="btn" id="wdb">${t('wd_b')}</button>`}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+ $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#lg').textContent=lang==='ur'?'English':'اردو';
+ $('#nv').innerHTML=['home','tasks','offers','game','spin','wallet','join'].map(s=>`<button data-go="${s}" aria-current="${s===scr}">${t('n_'+s)}</button>`).join('');
+ $('#wa').href='https://wa.me/?text='+encodeURIComponent(t('rf_msg')+CODE);wheel();tasks();join();wallet();tick();gdraw()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+ const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;return tasks()}
+ const w=e.target.closest('[data-w]');if(w){wm=w.dataset.w;return wallet()}
+ if(e.target.closest('[data-g]'))return gpick(+e.target.closest('[data-g]').dataset.g);
+ if(e.target.id==='gn')return gnew();
+ if(e.target.closest('[data-demo]')){taskDone=true;save('dua-task','1');tick();return toast(t('done'))}
+ if(e.target.id==='tin'){jtab='in';return join()}if(e.target.id==='tup'){jtab='up';jstep=1;return join()}
+ if(e.target.id==='wdb'){return toast($('#b1').value&&$('#b4').value?t('wd_ok'):t('bad'))}
+ if(e.target.id==='go'){const a=$('#a1').value.trim();if(!a)return toast(t('bad'));
+  if(jtab==='in'){if(!$('#a2').value)return toast(t('bad'));return toast(t('wel'))}
+  if(jstep<3){jstep++;return join()}
+  if(!$('#a2').value)return toast(t('bad'));const r=$('#a3').value.trim();
+  if(r&&!/^DUA-[A-Z0-9]{6}$/i.test(r))return toast(t('ref_bad'));
+  toast((r?t('ref_ok')+' ':'')+t('ok'));jstep=1;go('wallet')}
+ if(e.target.id==='cp'){const done=()=>toast(t('cpok'));try{navigator.clipboard.writeText(CODE).then(done,()=>toast(t('cpno')))}catch(x){toast(t('cpno'))}}
+ if(e.target.id==='lg'){lang=lang==='ur'?'en':'ur';try{localStorage.setItem('dua-lang',lang)}catch(x){}render()}
+ if(e.target.id==='spinb'){if($('#spinb').disabled)return;lastSpin=Date.now();taskDone=false;save('dua-spin2',lastSpin);save('dua-task','0');tick();
+  const i=Math.floor(Math.random()*6);cur+=1800+((((-(30+60*i)-cur)%360)+360)%360);$('#wh').style.transform=`rotate(${cur}deg)`;$('#res').textContent='';
+  setTimeout(()=>$('#res').textContent=t(['r_b','r_p','r_r','r_b','r_p','r_r'][i]),4100)}});
+gnew();render();go('home');
+</script>
+</body>
+</html>
